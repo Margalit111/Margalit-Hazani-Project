@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Purchase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Add New Purchase for {{ user.email }}</h1>
+
+        <form method="POST">
+            <input type="text" name="name" placeholder="Product Name" required>
+            <input type="number" name="amount" placeholder="Amount" required>
+            <input type="number" name="price" placeholder="Price" required>
+            <input type="text" name="category" placeholder="Category" required>
+            <button type="submit">Add Purchase</button>
+        </form>
+
+      
+
+        <a href="/profile/{{ user.id }}">
+            <button>Back to Profile</button>
+        </a>
+    </div>
+
+</body>
+</html>

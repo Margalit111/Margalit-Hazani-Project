@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backup Successful</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Data Backup Successful!</h1>
+        <p>Your data has been successfully backed up.</p>
+
+        <!-- כפתור להורדת הקובץ -->
+        <a href="{{ url_for('download_data', user_id=user_id) }}">
+            <button>Download Backup</button>
+        </a>
+    </div>
+
+</body>
+</html>

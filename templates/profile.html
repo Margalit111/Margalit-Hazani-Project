@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome, {{ user.email }}</h1>
+
+        <h2>Your Purchases</h2>
+
+        <!-- טופס לחיפוש רכישות לפי טווח תאריכים -->
+        <form method="GET">
+            <label for="start_date">Start Date:</label>
+            <input type="date" name="start_date" value="{{ start_date or '' }}">
+
+            <label for="end_date">End Date:</label>
+            <input type="date" name="end_date" value="{{ end_date or '' }}">
+
+            <button type="submit">Filter</button>
+        </form>
+
+        {% if user.purchases %}
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Amount</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Date</th>
+            </tr>
+        {% for buy in filtered_purchases %}
+        <tr>
+            <td>{{ buy.name }}</td>
+            <td>{{ buy.amount }}</td>
+            <td>${{ buy.price }}</td>
+            <td>{{ buy.category }}</td>
+            <td>{{ buy.date }}</td>
+        </tr>
+        {% endfor %}
+        </table>
+        {% else %}
+        <p>No purchases yet.</p>
+        {% endif %}
+
+        <a href="/add/{{ user.id }}">
+            <button>Add New Purchase</button>
+        </a>
+          <form method="POST" action="{{ url_for('save_data', user_id=user.id) }}">
+            <button type="submit">Backup Data</button>
+        </form> 
+    </div>
+<!-- גרף עוגה - חלוקה לפי קטגוריות -->
+<div style="display: flex; justify-content: center; align-items: center; margin-top: 20px;">
+    <img src="data:image/png;base64,{{ img_base64 }}" alt="Category Pie Chart" style="width: 60%; height: auto; max-width: 500px;">
+</div>
+
+<!-- גרף עמודות - הוצאות לפי ימים -->
+<div style="display: flex; justify-content: center; align-items: center; margin-top: 40px;">
+    <img src="data:image/png;base64,{{ img_base64_2 }}" alt="Weekly Expenses Chart" style="width: 60%; height: auto; max-width: 500px;">
+</div>
+
+
+
+</body>
+</html>

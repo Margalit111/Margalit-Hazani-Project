@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Users List</title>
+</head>
+<body>
+
+    <h1>All Users</h1>
+
+    {% for user in users %}
+        <p><b>Code:</b> {{ user.code }}</p>
+        <p><b>Email:</b> {{ user.email }}</p>
+        <p><b>Password:</b> {{ user.password }}</p>
+    {% endfor %}
+
+</body>
+</html>
